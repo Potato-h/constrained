@@ -55,7 +55,7 @@ import Data.Maybe
 import Data.Monoid
 import qualified Data.Monoid as Monoid
 import Data.Ord
-import Data.Semigroup (Max(..), Min(..), Option(..))
+import Data.Semigroup (Max(..), Min(..))
 import qualified Data.Semigroup as Semigroup
 import GHC.Base (build)
 
@@ -207,16 +207,14 @@ class Constrained f => CFoldable f where
   cmaximum :: forall a. (Ord a, Constraints f a) => f a -> a
   cmaximum
     = maybe (errorWithoutStackTrace "maximum: empty structure") getMax
-    . getOption
-    . cfoldMap (Option . Just . Max)
+    . cfoldMap (Just . Max)
   {-# INLINABLE cmaximum #-}
 
   -- | The least element of a non-empty structure.
   cminimum :: forall a. (Ord a, Constraints f a) => f a -> a
   cminimum
     = maybe (errorWithoutStackTrace "maximum: empty structure") getMin
-    . getOption
-    . cfoldMap (Option . Just . Min)
+    . cfoldMap (Just . Min)
   {-# INLINABLE cminimum #-}
 
   -- | The 'csum' function computes the sum of the numbers of a structure.
